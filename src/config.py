@@ -32,6 +32,7 @@ class AppConfig:
     window_mode: str          # 'kiosk', 'fullscreen', 'maximized', 'normal'
     keep_open: bool
     headless: bool            # опционально: запуск без GUI
+    hide_cursor: bool
 
     @classmethod
     def from_env(cls, env_path: Optional[Path] = None) -> "AppConfig":
@@ -52,6 +53,7 @@ class AppConfig:
         window_mode = os.getenv("WINDOW_MODE", "maximized").lower()
         keep_open = os.getenv("KEEP_OPEN", "true").lower() == "true"
         headless = os.getenv("HEADLESS", "false").lower() == "true"
+        hide_cursor=os.getenv("HIDE_CURSOR", "false").lower() == "true"
 
         # Валидация
         if browser not in ("chrome", "firefox"):
@@ -66,4 +68,5 @@ class AppConfig:
             window_mode=window_mode,
             keep_open=keep_open,
             headless=headless,
+            hide_cursor = hide_cursor
         )

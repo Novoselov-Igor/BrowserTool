@@ -37,6 +37,10 @@ def main() -> None:
             # 4. Ожидание полной загрузки страницы
             if not wait_for_document_ready(driver, config.wait_timeout):
                 logger.warning("Продолжаем работу, хотя страница могла загрузиться не полностью.")
+                
+            if config.hide_cursor:
+                from src.utils import hide_cursor
+                hide_cursor(driver)
 
             # 5. Дополнительное ожидание появления конкретного элемента (если нужно)
             # Пример: wait_for_element_present(driver, By.TAG_NAME, "body", config.wait_timeout)
