@@ -1,4 +1,4 @@
-# Selenium Automation
+# Browser Tool
 
 Автоматический запуск браузера с заданными настройками.
 
