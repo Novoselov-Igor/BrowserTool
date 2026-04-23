@@ -1,0 +1,13 @@
+venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.log
+chromedriver.log
+geckodriver.log
+.DS_Store
+.pytest_cache/
+.mypy_cache/
